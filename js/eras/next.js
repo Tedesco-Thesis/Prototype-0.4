@@ -40,8 +40,8 @@
 
   /* ---------- 1. the era ---------- */
   ERAS.push({
-    key: KEY, label: 'speculative', name: 'the next web',
-    note: 'not a year. a hypothesis. the receipt you have been building is read as a catalog, scored, and turned into a future. you can dispute any record and watch the future change. each world shows what exists today and what would have to change.',
+    key: KEY, label: 'the future', name: 'autopilot',
+    note: 'not a year, a guess. two of them, actually. first: what happens if the computer just keeps going the way it has been. then: what it could look like with people in charge.',
   });
   eraPopupInterval[KEY] = 0;
   const bar = document.getElementById('eraBar');

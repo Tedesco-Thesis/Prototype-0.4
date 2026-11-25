@@ -72,15 +72,15 @@ document.addEventListener('click', (e) => {
 ===================================================== */
 const ERAS = [
   { key: '1996', label: '1996', name: 'the early web',
-    note: 'no cookie banners, because there was nothing to disclose — sites rarely tracked you. but almost nothing was moderated either: anyone could publish anything, for better and worse.' },
+    note: 'no cookie banners, because there wasn’t much to tell you. hardly anything tracked you. hardly anything was moderated either, so anyone could put up anything, good and bad.' },
   { key: '2004', label: '2004', name: 'web 2.0',
-    note: 'platforms start remembering you between visits. the first pop-ups appear — mostly ads, still easy to close. moderation is manual and inconsistent.' },
+    note: 'sites start remembering you between visits. the first pop-ups show up, mostly ads, still easy to close. moderation is a person, when there is one.' },
   { key: '2010', label: '2010', name: 'social & mobile',
-    note: 'accounts, feeds, and terms of service nobody reads. your activity starts being logged behind the scenes — not just what you type, but what you click and how long you stay.' },
+    note: 'accounts everywhere, and terms of service nobody reads. what you click and how long you stay start getting saved somewhere you can’t see.' },
   { key: '2016', label: '2016', name: 'the algorithmic feed',
     note: "ranking replaces browsing. platforms increasingly decide what you see, and quietly hide the options they've decided you don't need. pop-ups multiply." },
   { key: '2024', label: '2024', name: 'optimized & monetized',
-    note: 'every interaction is a data point and a monetization opportunity. friction is treated as a bug to be engineered away — including the friction that used to mean something.' },
+    note: 'everything you do gets counted, and anything slow gets smoothed over, even the slow parts that used to mean something.' },
 ];
 
 const popupCopy = [

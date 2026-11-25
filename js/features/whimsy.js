@@ -36,7 +36,7 @@
   W.found = W.found || {}; W.count = W.count || 41;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(W)); } catch (e) { /* session only */ } };
   const era = () => { const m = /era-(\w+)/.exec(document.body.className); return m ? m[1] : '1991'; };
-  const ALL = ['cat', 'cloud', 'counter', 'digger', 'star', 'marquee', 'poke', 'filter', 'typed'];
+  const ALL = ['cat', 'cloud', 'counter', 'digger', 'marquee', 'poke', 'filter', 'typed'];
 
   function say(msg) {
     let t = $('#whSay'); if (!t) { t = document.createElement('div'); t.id = 'whSay'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
@@ -68,10 +68,6 @@
     digger: { eras: ['1996'], make() {
       const b = el('wh-digger', '<i>🚧</i><u>⛏️</u>', 'an under construction sign'); let n = 0;
       b.onclick = () => { b.classList.remove('dig'); void b.offsetWidth; b.classList.add('dig'); const m = COPY.digger[Math.min(n++, 2)]; if (n >= 3) { found('digger', m); b.querySelector('u').textContent = '🪙'; } else say(m); };
-      return b; } },
-    star: { eras: ['1996', '1999', '2004'], make() {
-      const b = el('wh-star', '✦', 'a star');
-      b.onclick = () => { found('star', COPY.star); sparkle(20000); };
       return b; } },
     marquee: { eras: ['1999', '2004'], make() {
       const b = el('wh-marquee', '<span>' + esc(COPY.marquee + COPY.marquee) + '</span>', 'a scrolling message'); let n = 0;
@@ -112,7 +108,7 @@
 
   function sparkle(ms) {
     if (RM() || sparkle.on) return; sparkle.on = true;
-    const mv = (e) => { if (Math.random() > .35) return; const s = document.createElement('i'); s.className = 'wh-spark'; s.textContent = ['✦', '✧', '⋆', '★'][Math.floor(Math.random() * 4)]; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.style.color = ['#ff66cc', '#ffcc00', '#66ccff', '#fff'][Math.floor(Math.random() * 4)]; document.body.appendChild(s); setTimeout(() => s.remove(), 700); };
+    const mv = (e) => { if (Math.random() > .35) return; const s = document.createElement('i'); s.className = 'wh-spark'; s.textContent = ['★', '☆', '⋆', '·'][Math.floor(Math.random() * 4)]; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.style.color = ['#ff66cc', '#ffcc00', '#66ccff', '#fff'][Math.floor(Math.random() * 4)]; document.body.appendChild(s); setTimeout(() => s.remove(), 700); };
     document.addEventListener('pointermove', mv);
     setTimeout(() => { document.removeEventListener('pointermove', mv); sparkle.on = false; }, ms);
   }

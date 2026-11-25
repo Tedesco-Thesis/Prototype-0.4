@@ -475,3 +475,20 @@ html body .window h2.roomtitle { font-size: calc(var(--t) + 6px); }
    --------------------------------------------------------------------- */
 /* phone width: the 1999 portal search wraps instead of pushing the page sideways */
 @media (max-width: 700px) { .dc-search { flex-wrap: wrap; min-width: 0; max-width: 100%; } .dc-search input { width: 90px; min-width: 0; } }
+
+/* ===== 0.11: every window gets breathing room and scrolls (nothing sits flush to the edge, nothing is stuck) ===== */
+html body .window:not(.sc-win) .winbody { padding: 14px 20px 20px; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; }
+html body .window.open { max-height: calc(100vh - 70px); }
+html body .window .winbody { min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; }
+html body.era-2014 .window.open:not(.sc-win), html body.era-2016 .window.open:not(.sc-win) { overflow-y: auto; }
+html body .window.sc-win[id] .winbody { overflow-y: auto; }
+/* 1991 is just a page of text: none of the later tools show here */
+body.era-1991 #agDock, body.era-1991 #jyBtn, body.era-1991 .wh { display: none !important; }
+/* desktop icon labels wrap inside their tile instead of running off it */
+html body #desktop .icon .label { overflow-wrap: break-word; word-break: normal; hyphens: auto; max-width: 100%; white-space: normal; }
+/* pixel icons (js/core/pixicons.js) */
+html body #desktop .icon .glyph img.px-ico { width: 48px; height: 48px; image-rendering: pixelated; image-rendering: crisp-edges; display: block; margin: 0 auto; filter: drop-shadow(1px 1px 0 rgba(0,0,0,.25)); }
+html body #desktop .icon .glyph:has(img.px-ico) { font-size: 0; line-height: 0; }
+/* keep the era bar on one line in the wide-font eras */
+html body.era-1993 #eraBar .era-btn, html body.era-1996 #eraBar .era-btn, html body.era-1999 #eraBar .era-btn, html body.era-2004 #eraBar .era-btn { padding-left: 8px; padding-right: 8px; }
+html body.era-1993 #eraLabel, html body.era-1996 #eraLabel, html body.era-1999 #eraLabel, html body.era-2004 #eraLabel { font-size: 12px; }

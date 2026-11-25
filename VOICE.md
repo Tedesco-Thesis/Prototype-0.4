@@ -3,7 +3,7 @@
 One voice for the whole site. It belongs to someone who grew up on this computer and is
 telling you about it, quietly, without selling or lecturing.
 
-**The rules in one line:** lowercase, plain, first person where it's mine, nothing explained twice, no jokes at the visitor's expense.
+**The rules in one line:** lowercase, casual and welcoming, like a friend showing you their old computer. first person where it's mine, nothing explained twice, no jokes at the visitor's expense. (0.11: avoid stock phrases like "quietly", "plainly", "not X, but Y".)
 
 ## Ten do / don't pairs
 
@@ -11,7 +11,7 @@ telling you about it, quietly, without selling or lecturing.
 |---|----|-------|
 | 1 | "gone since 2006. nobody asked for it to go." | "this feature was deprecated as part of the optimization trend." |
 | 2 | State what happened, then stop. | Explain the thesis after every line. |
-| 3 | "i haven't written this one yet." | Fill an empty slot with plausible filler. |
+| 3 | Leave an empty slot empty (show nothing). | Fill an empty slot with plausible filler, or announce that it is empty. |
 | 4 | "you closed 4 pop-ups and accepted none. the closing was counted too." | "wow, you really hate ads!" |
 | 5 | Name who made it: "by rufus". | "by the community." |
 | 6 | Use the object's own word: *recycle bin, letters, the shelf.* | Use thesis words inside the fiction: *receipt, data room, signed-work room.* |

@@ -65,13 +65,24 @@
 .jr-msg { font-size: .82em; color: #7a3a3a; font-style: italic; }
 .jr-transit { margin-top: 6px; font-size: .82em; color: #667; font-family: 'Courier New', monospace; }
 
-/* glitch & net art */
-.s-glitch { background: #0a0a14; color: #9ff; font-family: 'Courier New', monospace; }
-.gl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.gl-img { aspect-ratio: 1; background: repeating-linear-gradient(45deg, #1a1a2e 0 6px, #14142a 6px 12px); border: 1px solid #55e; color: #f55; }
-.gl-img.read { border-color: #5f5; color: #5f5; }
-.gl-cap { min-height: 3.2em; margin-top: 10px; color: #cff; text-shadow: 1px 0 #f0f, -1px 0 #0ff; }
-.gl-count { font-size: .8em; color: #88a; }
+/* glitch & net art (0.11): break a picture, then read about people who did it first */
+.s-glitch { background: #0a0a14; color: #bff; font-family: 'Courier New', monospace; padding: 14px 16px 18px; }
+.gl-lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 560px) { .gl-lab { grid-template-columns: 1fr; } }
+.gl-canvas canvas { width: 100%; height: auto; display: block; image-rendering: pixelated; border: 2px solid #4ff4ff; box-shadow: 3px 3px 0 #ff2fa0; background: #000; }
+.gl-sl { display: block; font-size: .8em; color: #9ff; margin-bottom: 8px; }
+.gl-sl input { width: 100%; accent-color: #ff2fa0; }
+.gl-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.gl-btns .btn-95 { font-size: .75em; }
+.gl-msg { font-size: .78em; color: #cff; line-height: 1.4; margin: 6px 0 0; min-height: 3em; }
+.gl-h { margin: 18px 0 8px; font-size: .95em; color: #fff; text-shadow: 1px 0 #f0f, -1px 0 #0ff; }
+.gl-works { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.gl-works li { border: 1px solid #2b2f5a; background: #11122a; padding: 9px 11px; font-size: .82em; }
+.gl-works li b { color: #ff7ac8; }
+.gl-works li i { color: #fff; font-style: italic; }
+.gl-works li span { color: #6f74a8; float: right; }
+.gl-works li p { margin: 4px 0 0; color: #aac; line-height: 1.45; }
+.gl-tip { font-size: .75em; color: #6f74a8; margin-top: 10px; }
 
 /* aesthetic revival */
 .rv-skins { display: flex; gap: 6px; margin-bottom: 8px; }

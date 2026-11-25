@@ -350,7 +350,7 @@
     const b = jpegBytes(src), lo = scanStart(b), g = await glitchBytes(b, lo + 40, b.length - 2, 9), im = new Image(); im.alt = ''; im.src = bytesURL(g || b); return im;
   }
   const styleprompt = {
-    glyph: '✨', label: 'Style', from: 2024, to: 2024, title: 'Style', w: 640,
+    glyph: '🖼️', label: 'Style', from: 2024, to: 2024, title: 'Style', w: 640,
     html: () => '<form class="st-ask"><input type="text" maxlength="60" placeholder="Make it look like…" aria-label="Make it look like"><button type="submit">Generate</button></form>' +
       '<div class="st-chips" role="group" aria-label="suggestions">' + Object.keys(PRESETS).map((k) => '<button type="button" data-p="' + k + '">' + PRESETS[k].name + '</button>').join('') + '</div>' + PICK +
       '<p class="st-status" role="status"></p><div class="st-two st-result" hidden><figure class="st-real"><div class="st-art"></div><figcaption><b>What the limit made</b><span></span></figcaption></figure>' +

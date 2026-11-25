@@ -18,8 +18,8 @@
   const fill = () => { if (typeof Trace !== 'undefined') Trace.fieldsFilled += 1; };
 
   /* ---------- 1. the era: one entry, two looks ---------- */
-  const NOTE_10 = 'accounts, feeds and terms of service nobody reads. the page is built around a signal — a like, a share, a search — and each one is kept. your friends are one click away, and so are the people paying to be seen by you.';
-  const NOTE_13 = '2013: the gloss comes off. flat tiles, big light type, photo-first. it looks calmer and cleaner — and the page now arrives already knowing you: sign-in, recommendations and a feed are the default front door.';
+  const NOTE_10 = 'accounts everywhere, and terms of service nobody reads. every like, share and search gets saved. your friends are one click away, and so are the people paying to show up in front of you.';
+  const NOTE_13 = '2013: the shine comes off. flat tiles, big light type, photos first. it feels calmer, and it already knows who you are: sign in, recommendations and a feed are the front door now.';
   const era = ERAS.find((e) => e.key === KEY);
   if (era) {
     era.label = '2010–13';

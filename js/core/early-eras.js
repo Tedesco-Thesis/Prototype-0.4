@@ -14,9 +14,9 @@
   /* ---------- 1. timeline entries ---------- */
   ERAS.unshift(
     { key: '1991', label: '1991', name: 'the first pages',
-      note: 'a few linked documents at a physics lab. no images, no accounts, no feed.' },
+      note: 'a few linked pages at a physics lab. no pictures, no accounts, no feed. just text and links.' },
     { key: '1993', label: '1993', name: 'public domain & browsers',
-      note: 'CERN releases the web\u2019s code into the public domain (April 1993) and Mosaic gives it a face: images inline with text, a back button, a hotlist. no ads, no accounts, no feed \u2014 and still nothing collecting what you click.' }
+      note: 'the web goes public (april 1993) and browsers give it a face: pictures next to the text, a back button, a list of your favourite places. still no ads, no accounts, and nobody keeping track of what you click.' }
   );
   eraPopupInterval['1991'] = 0;
   eraPopupInterval['1993'] = 0;
@@ -36,7 +36,7 @@
   const idx1996 = ERAS.findIndex((e) => e.key === '1996');
   ERAS.splice(idx1996 + 1, 0, {
     key: '1999', label: '1999', name: 'the dot-com era',
-    note: 'portals compete for your homepage, search engines race to index everything, and personal sites go up alongside them \u2014 all under glossy, Y2K-optimistic chrome. banner ads and pop-ups are now a business model, not an experiment.',
+    note: 'everyone wants to be your homepage. search engines race to index everything, personal sites pop up right next to the big portals, and it\u2019s all shiny and y2k. banner ads and pop-ups are a real business now.',
   });
   eraPopupInterval['1999'] = 25000;
   const btn1996 = bar.querySelector('.era-btn[data-era="1996"]');

@@ -107,7 +107,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
 
   /* ---------- the chip in place, every era: overlaps nothing fixed ---------- */
   const clash = [];
-  for (const k of ['1991', '1993', '1996', '1999', '2004', '2006', '2008', '2010', '2014', '2016', '2024', '2030']) {
+  for (const k of ['1993', '1996', '1999', '2004', '2006', '2008', '2010', '2014', '2016', '2024', '2030']) {
     await era(k); await p.waitForTimeout(200);
     const hit = await p.evaluate(() => { const d = document.querySelector('#agDock').getBoundingClientRect(); if (!d.width) return ['dock not visible']; return [...document.querySelectorAll('#jyBtn, #jyPocket, #fuBtn, #jyToast, #taskbar, #guide, #eraBar, #eraNote, #desktop .icon, .wh')].filter((el) => { const r = el.getBoundingClientRect(); return r.width && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden' && !(r.right <= d.left || r.left >= d.right || r.bottom <= d.top || r.top >= d.bottom); }).map((el) => el.id || el.className); });
     if (hit.length) clash.push(k + ': ' + hit.join(','));

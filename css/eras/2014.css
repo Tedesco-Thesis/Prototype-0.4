@@ -264,3 +264,13 @@ body.era-2014 #startMenu hr { border: 0; border-top: 1px solid #2a2d36; }
   body.era-2014 #rail14 { display: none; }
   .w3-cards, .w3-acts { grid-template-columns: 1fr; }
 }
+
+/* 0.11: an older, softer 2014. the picture is dithered (js/eras/2014.js); this adds a faded tint, grain, a light leak and a vignette */
+#age14 { display: none; }
+body.era-2014 #bg14 { filter: saturate(.92) contrast(.96) sepia(.12); }
+body.era-2014 #age14 { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(20,10,0,.55) 100%),
+    linear-gradient(115deg, rgba(255,170,90,.35) 0%, transparent 28%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+body.era-2014 .w3-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(20,10,0,.5) 100%); }

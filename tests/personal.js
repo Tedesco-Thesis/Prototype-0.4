@@ -35,7 +35,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   ok(await p.evaluate(() => Journey.mine().some((t) => t.id === 'Y-made-indieweb')) && await p.evaluate(() => document.getElementById('jyToast').classList.contains('on')), 'making something in a world makes it yours (and mote notices)');
   ok(await p.evaluate(() => { Journey.made(ThirdSpaceNext.cultures[0], 'tune', 'x'); return Journey.mine().length === 2; }), 'non-making acts are not kept as yours');
   await p.evaluate(() => closeWindow('win-c-indieweb'));
-  ok(await p.$('.wh-marquee') !== null && await p.$('.wh-star') !== null, '2004 hides a marquee and a star');
+  ok(await p.$('.wh-marquee') !== null && await p.$('.wh-star') === null, '2004 hides a marquee (the star was removed in 0.11)');
   // modern eras: no eggs, a rating chip instead
   await p.evaluate(() => { const s = Journey.state(); ['1999', '2006', '2010', '2024'].forEach((a) => { s.passed[a] = true; }); s.lost['Y-made-indieweb'] = { fate: 'displaced', scene: '2010', reason: '' }; setEra('2016'); });
   ok(await p.evaluate(() => !document.querySelector('.wh-cat,.wh-star,.wh-marquee,.wh-counter,.wh-poke') && !!document.querySelector('.wh-rate')), '2016 hides nothing and asks for a rating instead');

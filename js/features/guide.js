@@ -360,37 +360,37 @@
 
   const BEATS = {
     '1993': {
-      say: 'this is a browser, 1993. anyone can read this. no one is counting.',
-      miss: 'nothing yet. no ads, no accounts, no tracking. nothing here wants anything from you.',
+      say: 'ooh, a browser! 1993. anyone can read this, and nobody’s counting.',
+      miss: 'nothing yet! no ads, no accounts. nothing here wants anything from you.',
       task: { key: 'block', room: 'win-personal', label: 'my page', text: 'build a small page about yourself. add two blocks.' },
     },
     '1996': {
-      say: '1996. people are building their own pages. nobody is moderating them.',
-      miss: 'someone deciding what you see next. here you still have to go looking.',
+      say: '1996! everyone’s making their own page. nobody’s in charge.',
+      miss: 'nobody picks what you see next. you still have to go looking.',
       task: { key: 'maze', room: 'win-maze', label: 'lost & found', text: 'find the lighthouse story. take as long as you like.' },
     },
     '1999': {
-      say: '1999. the portals arrive, and this site starts counting you.',
-      miss: 'being unobserved. from here on, every click is a number.',
+      say: '1999. the big portals are here, and this site starts counting you.',
+      miss: 'being left alone. from here, every click is a number.',
       task: { key: 'letter', room: 'win-mail', label: 'letters', text: 'write someone a letter. it will make you wait.' },
     },
     '2004': {
-      say: '2004. platforms remember you between visits. the pop-ups still ask politely.',
-      miss: 'not much, yet. everything is still easy to close. remember how that feels.',
+      say: '2004. sites remember you now. the pop-ups still ask nicely.',
+      miss: 'not much yet. everything’s still easy to close.',
       task: { key: 'signed', room: 'win-gallery', label: 'the shelf', text: 'sign something you made.' },
     },
     '2010': {
-      say: '2010. accounts, feeds, terms nobody reads.',
-      miss: 'the ledger stops telling you what looking costs. notice what it asks of you now.',
+      say: '2010. accounts, feeds, and terms nobody reads.',
+      miss: 'the ledger stops telling you what looking costs. see what it asks for now.',
       task: { key: 'data', room: 'win-data', label: 'the ledger', text: 'mail a week of your data, then look at what comes back.' },
     },
     '2016': {
-      say: '2016. ranking replaces browsing.',
+      say: '2016. the feed decides now.',
       miss: 'the other ways to search. “lost & found” locks to one mode. “who knows” loses its hints.',
       task: { key: 'machine', room: 'win-machine', label: 'the machine between us', text: 'send someone a message. let the machine help.' },
     },
     '2024': {
-      say: '2024. every interaction is a data point. even the slow parts.',
+      say: '2024. everything gets counted. even the slow parts.',
       miss: 'the slow line in letters. the “maybe” in who knows. the “not for sale” on your work.',
       task: { key: 'forecast', room: 'win-future', label: 'the next web', text: 'open the next web. see what the recycle bin predicts.' },
     },
@@ -429,11 +429,11 @@
       moteEl.classList.toggle('dormant', !G.waking);
       bodyEl.innerHTML =
         '<p class="g-say g-ritual-line" id="gLine">' + (G.asleep ? 'still asleep.' : '…') + '</p>' +
-        '<label class="g-lab">to call me, type the first thing you remember doing online.<input id="gFirst" maxlength="80" placeholder="a game, a site, a chat room…"></label>' +
+        '<label class="g-lab">hi! i’m mote. what’s the first thing you remember doing online?<input id="gFirst" maxlength="80" placeholder="a game, a site, a chat room…"></label>' +
         '<label class="g-lab">a name you used back then (optional)<input id="gName" maxlength="18" placeholder="an old username"></label>' +
-        '<p class="g-small">i only know what you give me, and what you do here. it stays in this tab.</p>';
-      btn('call mote', () => summon(), 'primary');
-      btn('let it sleep', () => finishIntake(false), 'quiet');
+        '<p class="g-small">i only know what you tell me. it stays on this computer.</p>';
+      btn('say hi', () => summon(), 'primary');
+      btn('maybe later', () => finishIntake(false), 'quiet');
       return;
     }
 

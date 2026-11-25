@@ -144,7 +144,7 @@
     trust: '<div class="st-trust"><b class="door"><u>MEMBERS</u></b><i class="rope"></i><i class="post p1"></i><i class="post p2"></i><span class="lock">🔒</span><em>sign in to continue ▸</em></div>',
     pages: '<div class="st-pages"><b class="mine"><u>✨ my page ✨</u><i>♥ ★ ♫ ~*~</i></b><b class="tpl"><u></u><u></u><u></u><u></u></b><em>profile.php?id=</em></div>',
     feeds: '<div class="st-feeds"><b class="thread"><u>re: re: anyone still here?</u><u>re: yes!!</u><u>re: always</u></b><b class="stream"><i></i><i></i><i></i><i></i><i></i><i></i></b><em>for you ▾</em></div>',
-    writing: '<div class="st-writing"><p class="mine">i wanted to say thank you, and i’m not sure how</p><p class="ghost">Thank you for your support!</p><i class="caret"></i><em>✦ rewrite</em></div>',
+    writing: '<div class="st-writing"><p class="mine">i wanted to say thank you, and i’m not sure how</p><p class="ghost">Thank you for your support!</p><i class="caret"></i><em>◇ rewrite</em></div>',
   };
   // tiny sounds, only when the visitor has turned sound on
   function sfx(kind) {
@@ -423,7 +423,7 @@
       '<aside class="jy-sticky"><h3>' + esc(A.sticky || 'what it keeps, and where') + '</h3><ul>' + A.notes.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul></aside>' +
       '<div class="jy-you"><label>the year you were born <small>(optional)</small><input class="field" id="jyBorn" inputmode="numeric" maxlength="4" placeholder="e.g. 2005" value="' + esc(J.born || '') + '"></label><label>one real thing from your own internet <small>(optional: a site, a game, a username)</small><input class="field" id="jyBringA" maxlength="80"></label></div>' +
       '<div class="jy-btns"><button class="btn-95 jy-go jy-power" data-a="begin"><span aria-hidden="true">⏻</span> ' + esc(A.begin) + '</button> <button class="btn-95" data-a="free">' + esc(A.free) + '</button></div>' +
-      '<p class="jy-help">placeholder wording.</p></div>', 'arrival');
+      '</div>', 'arrival');
     typeMote(modal());
     arrival.then = then;
   }
@@ -439,12 +439,12 @@
     const rows = p.map((t) => '<li><label class="jy-pick"><input type="checkbox" data-id="' + t.id + '"><span class="jy-pick-o">' + objHTML(t) + '</span><small>' + esc(t.line) + ' <i>' + (t.mine ? (t.kind === 'memory' ? 'you wrote this' : 'you made this') : esc(C.THEMES[t.theme])) + '</i></small></label></li>').join('');
     const slots = Array.from({ length: need }, () => '<span class="jy-slot"></span>').join('');
     showModal('<div class="jy-stage" aria-hidden="true">' + (STAGE[S.slug] || '') + '</div>' +
-      '<p class="jy-kick">moving into ' + esc(eraOf(anchor).label) + ' · ' + esc(eraOf(anchor).name || '') + '</p><h2>' + esc(S.title) + '</h2>' +
+      '<p class="jy-kick">upgrading to ' + esc(eraOf(anchor).label) + ' · ' + esc(eraOf(anchor).name || '') + '</p><h2>' + esc(S.title) + '</h2>' +
       moteHTML([S.mote ? S.mote[0] : S.intro]) + '<p class="jy-intro">' + esc(S.intro) + '</p>' +
-      (need < p.length ? '<p class="jy-ask"><b>you can bring ' + need + '.</b> the rest stays behind.</p>' : '<p class="jy-ask">you can bring all of them this time.</p>') +
+      (need < p.length ? '<p class="jy-ask"><b>pick ' + need + ' to bring.</b> the rest stays here.</p>' : '<p class="jy-ask">you can bring all of them this time!</p>') +
       '<ul class="jy-picks">' + rows + '</ul>' +
       '<div class="jy-boxrow"><div class="jy-box" aria-hidden="true"><span class="jy-box-l">the box</span>' + slots + '</div><p class="jy-count" role="status" id="jyCount"></p></div>' +
-      '<label class="jy-opt">why these? <small>(optional. it stays in this browser, and it is the only part of this that is in your words)</small><input class="field" id="jyWhy" maxlength="140"></label>' +
+      '<label class="jy-opt">why these? <small>(optional, just for you)</small><input class="field" id="jyWhy" maxlength="140"></label>' +
       '<p class="jy-btns"><button class="btn-95 jy-go" data-a="carry" id="jyCarry" disabled>carry these</button> <button class="btn-95" data-a="delegate">let it choose for me</button></p>', 'scene th-' + S.slug);
     typeMote(modal());
     count();

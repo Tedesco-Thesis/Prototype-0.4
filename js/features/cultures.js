@@ -253,28 +253,91 @@
   }
 
   function buildGlitch(st, api) {
-    const ALT = [
-      'image not found: the photo of the room before we moved.',
-      '404: the page you were looking for was deleted by someone who was tired.',
-      'error 500: the server remembers you, but not kindly.',
-      'image failed to load. it was the sea. you know what the sea looks like.',
-      'this space intentionally left in ruins.',
+    // 0.11: a small reading list of real glitch and net artists, and a picture you can break yourself.
+    const WORKS = [
+      { who: 'JODI', what: 'wwwwwwwww.jodi.org', yr: '1995', line: 'looks like a broken page full of green gibberish. open the source code and there are drawings hiding in it.' },
+      { who: 'Vuk Ćosić', what: 'the word “net.art”', yr: '1995', line: 'the story goes that an email arrived completely scrambled, and the only readable bit was “net.art”. the name stuck.' },
+      { who: 'Olia Lialina', what: 'My Boyfriend Came Back from the War', yr: '1996', line: 'a love story told in frames. every click splits the page into smaller and smaller windows.' },
+      { who: 'Alexei Shulgin', what: 'Form Art', yr: '1997', line: 'art made only out of checkboxes, radio buttons and grey form boxes. the boring parts of a web page, made into pictures.' },
+      { who: 'Takeshi Murata', what: 'Monster Movie', yr: '2005', line: 'an old monster film, datamoshed until the footage melts and smears into itself.' },
+      { who: 'Rosa Menkman', what: 'A Vernacular of File Formats', yr: '2010', line: 'one self-portrait, broken on purpose in dozens of file formats. each format breaks in its own way.' },
     ];
     st.innerHTML =
-      '<div class="gl-grid">' + ALT.map((a, i) => '<button class="gl-img" data-i="' + i + '" aria-label="broken image"><span>✕</span></button>').join('') + '</div>' +
-      '<div class="gl-cap">click a broken image.</div><div class="gl-count"></div>';
-    const seen = new Set();
-    st.querySelectorAll('.gl-img').forEach((b) => {
-      b.onclick = () => {
-        const i = Number(b.dataset.i);
-        $('.gl-cap', st).textContent = ALT[i];
-        b.classList.add('read');
-        if (!seen.has(i)) api.act('reveal', 0.8);
-        seen.add(i);
-        $('.gl-count', st).textContent = seen.size + ' of ' + ALT.length + ' read' +
-          (seen.size === ALT.length ? ' · most error pages only say “something went wrong.”' : '');
-      };
-    });
+      '<div class="gl-lab">' +
+        '<div class="gl-canvas"><canvas width="320" height="200" aria-label="a picture you can glitch"></canvas></div>' +
+        '<div class="gl-ctrl">' +
+          '<label class="gl-sl">break it <input type="range" min="0" max="40" value="0" class="gl-amt"></label>' +
+          '<label class="gl-sl">shift colours <input type="range" min="0" max="14" value="0" class="gl-rgb"></label>' +
+          '<div class="gl-btns"><button class="btn-95 gl-new">try another glitch</button><button class="btn-95 gl-src">use my drawing</button><button class="btn-95 gl-keep">keep it</button></div>' +
+          '<p class="gl-msg" aria-live="polite">drag the slider. this really breaks the picture file, byte by byte, the way glitch artists do it.</p>' +
+        '</div>' +
+      '</div>' +
+      '<h3 class="gl-h">people who made art out of broken things</h3>' +
+      '<ul class="gl-works">' + WORKS.map((w) => '<li><b>' + esc(w.who) + '</b> <i>' + esc(w.what) + '</i> <span>' + w.yr + '</span><p>' + esc(w.line) + '</p></li>').join('') + '</ul>' +
+      '<p class="gl-tip">look them up. most of these are still online, still working, still a bit broken.</p>';
+    const cv = $('canvas', st), g = cv.getContext('2d');
+    const amt = $('.gl-amt', st), rgb = $('.gl-rgb', st), msg = $('.gl-msg', st);
+    let seed = 7, base = null, mine = null;
+    function scene() {
+      const b = document.createElement('canvas'); b.width = 320; b.height = 200; const x = b.getContext('2d');
+      const sky = x.createLinearGradient(0, 0, 0, 120); sky.addColorStop(0, '#2b1b5a'); sky.addColorStop(.6, '#ff6fa8'); sky.addColorStop(1, '#ffc46b');
+      x.fillStyle = sky; x.fillRect(0, 0, 320, 120);
+      x.fillStyle = '#ffe66b'; x.beginPath(); x.arc(160, 112, 46, Math.PI, 0); x.fill();
+      x.fillStyle = '#ff6fa8'; for (let k = 0; k < 6; k++) x.fillRect(110, 78 + k * 7, 100, 2 + k * .5);
+      x.fillStyle = '#1b1240'; x.fillRect(0, 120, 320, 80);
+      x.strokeStyle = '#4ff4ff'; x.lineWidth = 1;
+      for (let k = 0; k < 9; k++) { const yy = 120 + Math.pow(k / 8, 1.8) * 80; x.beginPath(); x.moveTo(0, yy); x.lineTo(320, yy); x.stroke(); }
+      for (let k = -10; k <= 10; k++) { x.beginPath(); x.moveTo(160 + k * 6, 120); x.lineTo(160 + k * 40, 200); x.stroke(); }
+      x.fillStyle = '#fff'; x.font = 'bold 18px "Courier New", monospace'; x.fillText('third space', 12, 26);
+      return b;
+    }
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function draw() {
+      const src = mine || base, n = Number(amt.value), shift = Number(rgb.value);
+      if (!n) { paint(src, shift); return; }
+      const url = src.toDataURL('image/jpeg', 0.55), head = url.indexOf(',') + 1;
+      const bin = atob(url.slice(head)), bytes = bin.split('');
+      let sos = bin.indexOf('\xFF\xDA'); if (sos < 0) sos = 600; sos += 12;
+      const s0 = seed;
+      for (let k = 0; k < n * 3; k++) {
+        const at = sos + Math.floor(rnd() * (bytes.length - sos - 4));
+        if (bytes[at] === '\xFF' || bytes[at - 1] === '\xFF') continue;
+        bytes[at] = String.fromCharCode(Math.floor(rnd() * 254));
+      }
+      seed = s0;
+      const im = new Image();
+      im.onload = () => paint(im, shift);
+      im.onerror = () => { msg.textContent = 'that one broke too far to open. try another glitch.'; };
+      im.src = url.slice(0, head) + btoa(bytes.join(''));
+    }
+    function paint(img, shift) {
+      g.clearRect(0, 0, 320, 200); g.drawImage(img, 0, 0, 320, 200);
+      if (!shift) return;
+      const d = g.getImageData(0, 0, 320, 200), o = g.createImageData(320, 200), a = d.data, b = o.data;
+      for (let y = 0; y < 200; y++) for (let x = 0; x < 320; x++) {
+        const i = (y * 320 + x) * 4, r = (y * 320 + Math.min(319, x + shift)) * 4, bl = (y * 320 + Math.max(0, x - shift)) * 4;
+        b[i] = a[r]; b[i + 1] = a[i + 1]; b[i + 2] = a[bl + 2]; b[i + 3] = 255;
+      }
+      g.putImageData(o, 0, 0);
+    }
+    base = scene(); draw();
+    let touched = false;
+    const moved = () => { if (!touched) { touched = true; api.act('glitch', 0.8); } draw(); };
+    amt.oninput = moved; rgb.oninput = moved;
+    $('.gl-new', st).onclick = () => { seed = 1 + Math.floor(Math.random() * 99999); if (amt.value === '0') amt.value = 14; draw(); msg.textContent = 'same picture, different bytes broken.'; };
+    $('.gl-src', st).onclick = () => {
+      const d = (window.Journey && Journey.mine ? Journey.mine() : []).filter((t) => t.img).pop();
+      if (!d) { msg.textContent = 'make something in paint or kid stamps first, then come back and break it.'; return; }
+      const im = new Image(); im.onload = () => { const c2 = document.createElement('canvas'); c2.width = 320; c2.height = 200; const x2 = c2.getContext('2d'); x2.fillStyle = '#fff'; x2.fillRect(0, 0, 320, 200); const r = Math.min(320 / im.width, 200 / im.height); x2.drawImage(im, (320 - im.width * r) / 2, (200 - im.height * r) / 2, im.width * r, im.height * r); mine = c2; draw(); msg.textContent = 'now it’s your drawing getting broken.'; };
+      im.src = d.img;
+    };
+    $('.gl-keep', st).onclick = () => {
+      if (!window.Journey || !Journey.keepMine) return;
+      const th = document.createElement('canvas'); th.width = 160; th.height = 100; th.getContext('2d').drawImage(cv, 0, 0, 160, 100);
+      Journey.keepMine({ id: 'Y-glitch-' + Date.now().toString(36), title: 'a glitched picture', line: 'you broke this one on purpose.', ctx: 'you made this.', img: th.toDataURL('image/jpeg', 0.7) });
+      msg.textContent = 'kept! it’s one of your things now, so it can get lost later too.';
+      api.act('keep', 0.6);
+    };
   }
 
   function buildRevival(st, api, ctx) {
@@ -413,8 +476,8 @@
   function register(c) {
     c.winId = 'win-c-' + c.id;
     const foot = c.noKeep
-      ? '<div class="cult-foot"><span class="keepnote">' + esc(c.trait) + '</span></div>'
-      : '<div class="cult-foot"><button class="btn-95 keepbtn">keep this for the next web</button><span class="keepnote">' + esc(c.trait) + '</span></div>';
+      ? '<div class="cult-foot"></div>'
+      : '<div class="cult-foot"><button class="btn-95 keepbtn">keep this for the next web</button></div>';
     c.win = makeWindow(c.winId, c.title, 520,
       '<div class="kicker">INTERNET SUBCULTURE · ' + c.years + '</div>' +
       '<h2 class="roomtitle">' + esc(c.title) + '</h2>' +

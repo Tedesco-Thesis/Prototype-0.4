@@ -1,4 +1,4 @@
-# Third Space — prototype 0.7
+# Third Space — prototype 0.11
 
 An interactive Windows-95-style desktop that moves through the history of the web, era by era.
 Static site: open `index.html` (or serve the folder, e.g. `python3 -m http.server`).

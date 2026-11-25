@@ -12,7 +12,7 @@
   const era = ERAS.find((e) => e.key === '2004');
   if (era) {
     era.name = 'web 2.0 · the weblog era';
-    era.note = 'ordinary people publish in public, under their own names: weblogs, permalinks, comments, RSS. pages are still places you go to — but platforms start remembering you between visits, the first pop-ups appear (still polite, still easy to close) and moderation is manual and inconsistent.';
+    era.note = 'regular people start writing in public under their own names: blogs, comments, rss. you still visit pages like they’re places. sites start remembering you, the first pop-ups show up (still easy to close), and moderation is a person, when there is one.';
   }
 
   /* torn paper: a jittered polygon, the same for every window (seeded so it never flickers) */

@@ -25,7 +25,7 @@
   const i10 = ERAS.findIndex((e) => e.key === '2010');
   ERAS.splice(i10 + 1, 0, {
     key: KEY, label: '2014', name: 'flat, full-bleed & “web 3”',
-    note: '2014: flat, full-bleed and mobile-first — a photo hero, a hamburger, a grid of cards, and a sign-up form in the doorway. a developer coins “web 3”: a web run on keys you hold instead of accounts someone else holds. the front door gets simpler. the ledger behind it gets longer.',
+    note: '2014: flat, edge-to-edge and made for phones. a big photo, a hamburger menu, a grid of cards, and a sign-up form right at the door. someone coins “web 3”, a web where you hold your own keys. the front door gets simpler. the stuff behind it gets bigger.',
   });
   eraPopupInterval[KEY] = 21000;
 
@@ -65,11 +65,26 @@
     '<polygon style="fill:var(--h3)" points="1502,486 1538,486 1520,462"/>' +
     '</g></symbol></defs></svg>';
   document.body.insertAdjacentHTML('beforeend', ART);
+  // 0.11: the picture is dithered like a 2014 tumblr gif (ordered 4x4 bayer dither, 6 levels per channel), then aged a little
+  (function dither() {
+    const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    const cv = document.createElement('canvas'); cv.width = cv.height = 4; const g = cv.getContext('2d'), im = g.createImageData(4, 4);
+    B.forEach((v, i) => { const t = Math.round((v + 0.5) / 16 * 255); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = t; im.data[i * 4 + 3] = 255; });
+    g.putImageData(im, 0, 0);
+    const big = document.createElement('canvas'); big.width = big.height = 8; const bg2 = big.getContext('2d'); bg2.imageSmoothingEnabled = false; bg2.drawImage(cv, 0, 0, 8, 8);
+    const url = big.toDataURL();
+    const lv = '0 .2 .4 .6 .8 1';
+    const f = '<filter id="dith14" x="-40" y="-40" width="1680" height="980" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">' +
+      '<feImage href="' + url + '" x="0" y="0" width="5" height="5" preserveAspectRatio="none" result="b"/><feTile in="b" result="bt"/>' +
+      '<feComposite in="SourceGraphic" in2="bt" operator="arithmetic" k1="0" k2="1" k3=".2" k4="-.1" result="m"/>' +
+      '<feComponentTransfer in="m"><feFuncR type="discrete" tableValues="' + lv + '"/><feFuncG type="discrete" tableValues="' + lv + '"/><feFuncB type="discrete" tableValues="' + lv + '"/></feComponentTransfer></filter>';
+    const defs = document.querySelector('#art14 defs'); if (defs) defs.insertAdjacentHTML('beforeend', f);
+  })();
   const CROPS = ['880 330 720 360', '0 380 820 330', '420 300 820 360', '700 130 900 420', '0 420 1600 360'];
-  const artSvg = (crop) => '<svg class="w3-art" viewBox="' + crop + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene14" width="1600" height="900"/></svg>';
+  const artSvg = (crop) => '<svg class="w3-art" viewBox="' + crop + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene14" width="1600" height="900" filter="url(#dith14)"/></svg>';
 
   const desk = document.getElementById('desktop');
-  desk.insertAdjacentHTML('afterbegin', '<svg id="bg14" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene14" width="1600" height="900"/></svg>');
+  desk.insertAdjacentHTML('afterbegin', '<svg id="bg14" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene14" width="1600" height="900" filter="url(#dith14)"/></svg><div id="age14" aria-hidden="true"></div>');
   const bg = document.getElementById('bg14');
   let raf = 0;
   document.addEventListener('mousemove', (e) => {

@@ -18,7 +18,7 @@
   const i2004 = ERAS.findIndex((e) => e.key === '2004');
   ERAS.splice(i2004 + 1, 0, {
     key: KEY, label: '2005–07', name: 'the social media boom',
-    note: 'profiles, friend lists and a box that asks "what are you doing?". connection becomes visible — and countable. a friend is a number, a profile has a completeness bar, a story is worth its votes. nobody has a feed yet; you still go to people’s pages.',
+    note: 'profiles, friend lists and a little box asking "what are you doing?". now you can see who knows who, and count it: friends become a number, profiles get a completeness bar, stories get votes. no feed yet, so you still go visit people’s pages.',
   });
   eraPopupInterval[KEY] = 32000;
 

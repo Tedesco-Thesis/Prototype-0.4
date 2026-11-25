@@ -35,7 +35,7 @@
   const web = { hist: [], q: '' };
   function openWeb() { win('win-web', 'the web', 560, '<div id="webUI"></div>'); const w = $('#win-web'); if (!w.dataset.wired) { w.dataset.wired = 1; w.addEventListener('click', webClick); w.addEventListener('submit', webSubmit); w.addEventListener('input', webInput); } web.hist = []; web.q = ''; drawWeb('home'); show('win-web'); }
   function chrome(g, addr, inner) {
-    const tb = g === 'g93' || g === 'g96' ? '<div class="wb-bar"><button data-w="back">◀ Back</button><button data-w="home">Home</button><button data-w="reload">Reload</button><span class="wb-throb" aria-hidden="true">' + (g === 'g93' ? '🌍' : '✦') + '</span></div>'
+    const tb = g === 'g93' || g === 'g96' ? '<div class="wb-bar"><button data-w="back">◀ Back</button><button data-w="home">Home</button><button data-w="reload">Reload</button><span class="wb-throb" aria-hidden="true">' + (g === 'g93' ? '🌍' : '◇') + '</span></div>'
       : '<div class="wb-bar"><button data-w="back" aria-label="back">←</button><button data-w="home" aria-label="home">⌂</button>' + (g === 'g04' ? '<span class="wb-tab">' + esc(addr.replace(/^.*?\/\//, '').slice(0, 22)) + '</span><span class="wb-tab dim">+</span>' : '') + '</div>';
     return '<div class="wb wb-' + g + ' wb-y' + yr() + '">' + tb + '<div class="wb-addr"><span>' + (g === 'g93' ? 'URL:' : g === 'g96' ? 'Location:' : '') + '</span><code>' + esc(addr) + '</code></div><div class="wb-view" id="wbView" tabindex="0">' + inner + '</div><div class="wb-status" id="wbStatus">' + (g === 'g93' || g === 'g96' ? 'Document: Done.' : '') + '</div></div>';
   }
@@ -45,7 +45,7 @@
     if (g === 'g96') return '<div class="wb-portal"><div class="wb-logo">Seeker<i>!</i></div>' + form('search the web', 'Seek!') + '<table><tr><td><b><a href="#" data-w="cat">Arts</a></b><br><small>Humanities, Photography…</small></td><td><b><a href="#" data-w="cat">Computers</a></b><br><small>Internet, WWW, Games…</small></td></tr><tr><td><b><a href="#" data-w="cat">Recreation</a></b><br><small>Hobbies, Pets, Travel…</small></td><td><b><a href="#" data-w="cat">Society</a></b><br><small>People, Home Pages…</small></td></tr></table><p class="wb-new">NEW! <a href="#" data-w="cat">Cool Site of the Day</a> · <a href="#" data-w="cat">Add Your Site</a></p><p><small>Every site here was looked at by a person and filed by hand.</small></p></div>';
     if (g === 'g04') return '<div class="wb-clean"><div class="wb-logo2">seek</div>' + form('', 'Search', '<button type="submit" class="alt">I’m feeling curious</button>') + '<p><small>Searching 4,285,199,774 pages</small></p></div>';
     if (g === 'g10') return '<div class="wb-clean"><div class="wb-logo2">seek</div>' + form('', '🔍') + '<div id="wbSug" class="wb-sug"></div>' + (yr() >= 2014 ? '<p class="wb-cookie">We use cookies to personalise your results. <button data-w="ok">OK</button></p>' : '') + '</div>';
-    if (g === 'g24') return '<div class="wb-clean"><div class="wb-logo2">seek <sup>✦ AI</sup></div>' + form('Ask anything', '✦') + '<p><small>Answers are generated and may contain errors.</small></p></div>';
+    if (g === 'g24') return '<div class="wb-clean"><div class="wb-logo2">seek <sup>◇ AI</sup></div>' + form('Ask anything', '◇') + '<p><small>Answers are generated and may contain errors.</small></p></div>';
     return '<div class="wb-ask"><p class="big">You don’t search here.</p><p>You say what you want, and your agent goes and comes back. Nobody types into a box and reads ten links.</p><button data-w="agent">ask your agent →</button></div>';
   }
   function results(g, q) {
@@ -68,7 +68,7 @@
       r('17 ' + E + ' Facts That Will Blow Your Mind', 'listsite.example/' + slug + '-facts', 'Number 9 will surprise you. (slideshow, 17 pages)') +
       r(E + ' — Encyclopedia', 'openpedia.example/wiki/' + slug, 'A long article with 212 references and a talk page.') +
       r(e + ' — videos', 'videosite.example/results?q=' + slug, '▶ 3:41 · ▶ 10:02 · ▶ 0:58 · autoplay is on') + '</ul>';
-    if (g === 'g24') return '<div class="wb-top"><b class="wb-logo2 sm">seek <sup>✦</sup></b>' + form('Ask anything', '✦') + '</div><div class="wb-ai"><b>✦ AI Overview</b><p>' + E + ' is a widely discussed topic. Many people find it useful, while others have raised concerns. Key points include its background, common uses, and things to consider.</p><small>Generated. May contain errors. <a href="#" data-w="src">Show sources ▾</a></small><div id="wbSrc" hidden><small>3 sources. Two are summaries of each other.</small></div></div><ul class="wb-res">' +
+    if (g === 'g24') return '<div class="wb-top"><b class="wb-logo2 sm">seek <sup>◇</sup></b>' + form('Ask anything', '◇') + '</div><div class="wb-ai"><b>◇ AI Overview</b><p>' + E + ' is a widely discussed topic. Many people find it useful, while others have raised concerns. Key points include its background, common uses, and things to consider.</p><small>Generated. May contain errors. <a href="#" data-w="src">Show sources ▾</a></small><div id="wbSrc" hidden><small>3 sources. Two are summaries of each other.</small></div></div><ul class="wb-res">' +
       r(E + ' — Shop the Look', 'sponsored · store.example', 'Sponsored', 'ad') + r(E + ': Everything You Need to Know (2024 Guide)', 'contentfarm.example/' + slug, 'Updated daily. Reading time: 14 minutes. The answer is in paragraph 22.') +
       r(e + ' — what do real people think? (forum)', 'forum.example/r/' + slug, 'People add “forum” to a search now, to find a person.') + r('The truth about ' + e, 'newspaper.example/' + slug, '🔒 Subscribe to continue reading.', 'lock') + '</ul>';
     return home('g30');
@@ -180,7 +180,7 @@
 
   /* =============================== icons on the desktop (placed by kit.js) =============================== */
   const K = window.TSKit;
-  K.icon({ id: 'web', glyph: (y) => (y <= 1999 ? '🧭' : y >= 2030 ? '✦' : '🌐'), label: (y) => (y >= 2030 ? 'ask' : 'the web'), from: 1993, to: 2030, open: openWeb });
+  K.icon({ id: 'web', glyph: (y) => (y <= 1999 ? '🧭' : y >= 2030 ? '◇' : '🌐'), label: (y) => (y >= 2030 ? 'ask' : 'the web'), from: 1993, to: 2030, open: openWeb });
   K.icon({ id: 'paint', glyph: '🎨', label: 'paint', from: 1993, to: 2010, open: () => openArt('paint') });
   K.icon({ id: 'kid', glyph: '🖍️', label: 'kid stamps', from: 1996, to: 2010, open: () => openArt('kid') });
   // an open app that doesn't exist in this era closes; the browser redraws in the new era's clothes

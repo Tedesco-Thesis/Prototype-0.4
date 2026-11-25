@@ -22,7 +22,7 @@
   if (era) {
     era.label = '2016–19';
     era.name = 'the algorithmic feed';
-    era.note = 'ranking replaces browsing. a feed decides the order, a bar says “up next” before you’ve finished, and the menu you used to scroll is folded behind “show all”. cookie banners arrive (2018) and so does “why am i seeing this?” — an answer, one click deep. the options are all still there.';
+    era.note = 'the feed takes over. it picks the order, “up next” starts before you’re done, and the menu gets tucked behind “show all”. cookie banners show up in 2018, and so does “why am i seeing this?”. all the options are still there, just harder to find.';
   }
   const eraBtn = document.querySelector('.era-btn[data-era="' + KEY + '"]');
   if (eraBtn) eraBtn.textContent = '2016–19';

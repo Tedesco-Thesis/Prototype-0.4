@@ -20,7 +20,7 @@
   if (era) {
     era.label = '2020–26';
     era.name = 'optimized, monetized & automated';
-    era.note = 'every page greets you by name and offers to do it for you. an assistant answers before you’ve read, a consent banner asks you to choose in one click, and the year ends with a “wrapped” — what was kept about you, handed back as a gift. friction is treated as a bug, including the friction that used to mean something.';
+    era.note = 'every page says hi by name and offers to do it for you. an assistant answers before you’ve read anything, a banner wants your ok in one click, and the year ends with a “wrapped”: everything it kept about you, wrapped up like a present.';
   }
   const eraBtn = document.querySelector('.era-btn[data-era="' + KEY + '"]');
   if (eraBtn) eraBtn.textContent = '2020–26';
@@ -64,7 +64,7 @@
     chrome.className = 'ai-chrome';
     chrome.innerHTML =
       '<div class="ai-hi"><b class="ai-name"></b><span class="ai-dots"><i></i><i></i><i></i></span></div>' +
-      '<form class="ai-ask"><span>✦</span><input placeholder="ask anything about ' + esc(title) + '" maxlength="80"><button>ask</button></form>' +
+      '<form class="ai-ask"><span>◇</span><input placeholder="ask anything about ' + esc(title) + '" maxlength="80"><button>ask</button></form>' +
       '<div class="ai-chips">' + CHIPS.map((c) => '<a data-q="' + c + '">' + c + '</a>').join('') + '</div>' +
       '<div class="ai-ans"></div>';
     w.querySelector('.titlebar').after(chrome);
@@ -79,7 +79,7 @@
     const ans = chrome.querySelector('.ai-ans'), input = chrome.querySelector('input');
     const ask = (q) => {
       q = (q || '').trim(); if (!q) return;
-      ans.innerHTML = '<span>✦</span> ' + answer(id, q); ans.classList.add('on'); input.value = '';
+      ans.innerHTML = '<span>◇</span> ' + answer(id, q); ans.classList.add('on'); input.value = '';
       log('asked the assistant: "' + q.slice(0, 28) + '"', 'sent to a model; kept to improve it');
       if (S) { S.acts.askedAI = (S.acts.askedAI || 0) + 1; S.flags.usedAI = true; }
       if (typeof Trace !== 'undefined') Trace.fieldsFilled += 1;

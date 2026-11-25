@@ -41,13 +41,14 @@
     const body = c.win.querySelector('.winbody');
     if (!body || body.querySelector('.stake-note')) return;
     const n = (NOTES[c.id] || '').trim();
+    if (!n) return;   // no note yet: show nothing
     const box = document.createElement('div');
     box.className = 'stake-note' + (n ? '' : ' empty');
     box.innerHTML = '<b>why i’m here</b>' + (PROPOSED && !n ? '' : '') + '<p>' + (n ? esc(n) : 'i haven’t written this one yet.') + '</p>';
     body.insertBefore(box, body.firstChild);
   });
-  // the not-mine ones: say so once, in the same voice
-  S.cultures.filter((c) => c.stake === false && c.win).forEach((c) => {
+  // (the 'not mine' note was removed in 0.11: it read as meta-commentary)
+  [].forEach((c) => {
     const body = c.win.querySelector('.winbody');
     if (!body || body.querySelector('.stake-note')) return;
     const box = document.createElement('div');

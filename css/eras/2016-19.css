@@ -35,7 +35,7 @@ body.era-2016 .ghost { display: none; }
 
 /* desktop icons: square white-outlined frames with tiny caps labels (DOCK) */
 body.era-2016 .icon { background: rgba(10,12,46,.42); border: 1.5px solid rgba(255,255,255,.8); border-radius: 0; box-shadow: none; padding: 8px 4px 6px; backdrop-filter: blur(6px); }
-body.era-2016 .icon .label { color: #fff; text-shadow: none; background: transparent; font: 700 9.5px/1.25 var(--geo); letter-spacing: .8px; text-transform: uppercase; }
+body.era-2016 .icon .label { color: #fff; text-shadow: none; background: transparent; font: 700 9px/1.25 var(--geo); letter-spacing: .3px; text-transform: uppercase; }
 body.era-2016 .icon:hover { background: #fff; }
 body.era-2016 .icon:hover .label { color: var(--nv); }
 body.era-2016 .icon:active .label { background: transparent; }

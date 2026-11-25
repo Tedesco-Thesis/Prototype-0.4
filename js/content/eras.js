@@ -27,27 +27,26 @@
   };
 
   const ARRIVAL = {
-    title: 'before you start',
+    title: 'hey, welcome in',
     story: [
-      'This is one shared family computer. Every year on the bar is a profile someone left logged in.',
-      'As you move forward the computer is tuned for efficiency, prediction and money. You can pick things up in every era and read what they were.',
-      'Five times, the computer moves on and you can only bring three things with you. Everything else is kept the way that era would keep it, or isn’t.',
+      'this is a family computer that’s been around since 1991. every year up top is someone who forgot to log out.',
+      'click around, open things, poke at stuff. every era has things to find.',
+      'every so often the computer gets an upgrade, and you can only bring three things with you. the rest is up to the computer.',
     ],
     notes: [
-      'What it keeps, shown to you at the end: the three things you choose each time, how long you took to choose, and a line you may write about why.',
-      'Also anything you write when it asks you a question, and what you make in the aesthetic windows. Those become yours, and can be lost like everything else.',
-      'If you tell it your birth year or bring something of your own, that is kept the same way.',
-      'It stays in this browser. Nothing is sent anywhere, and there is no account.',
-      'The systems in this prototype are simulations of how platforms behave, and they say so. The people and wording are placeholders.',
-      'You can look around without the journey, read what it kept at any time, export it, or erase it.',
+      'the three things you pick each time, and how long you took to pick.',
+      'anything you write or make here. it’s yours, so it can get lost too.',
+      'your birth year, if you want to share it.',
+      'all of it stays in this browser. no account, nothing sent anywhere. you can erase it whenever.',
+      'the people and stories are stand-ins for now.',
     ],
     mote: [
-      'hi. i\u2019m mote. i live in this computer.',
-      'it\u2019s going to change a lot. every time it does, i can carry three things for you. you choose which.',
+      'hi! i’m mote. i live in here.',
+      'this computer is going to change a lot. when it does, i can carry three things for you. you pick.',
     ],
-    sticky: 'this computer keeps:',
-    begin: 'start the journey',
-    free: 'just look around (no choosing)',
+    sticky: 'what this computer remembers:',
+    begin: 'let’s go',
+    free: 'just look around',
   };
 
   const THEMES = {
@@ -238,40 +237,40 @@
   const SCENES = {
     '1993': {
       slug: 'weather',
-      mote: ['the server room flooded. nobody\u2019s fault. i can carry three things up the stairs. which ones?', 'that\u2019s it. no notice. no record of the record. just weather.'], title: 'the weather',
-      intro: 'A server is wiped. A page nobody backed up is gone. Nobody did this on purpose. The weather changed.',
+      mote: ['uh oh. the server room flooded. i can carry three things up the stairs. which ones?', 'that\u2019s it. no warning, nothing left behind. just bad weather.'], title: 'the weather',
+      intro: 'a server gets wiped and a page nobody backed up is gone. nobody meant to. it just happened.',
       why: 'Early loss was accidental and unrecorded. Nothing is left to say it was ever there.',
       fates: ['gone'],
       reason: 'the server was overwritten; no copy was kept',
     },
     '1999': {
       slug: 'trust',
-      mote: ['the door wants a name and a password now. it will still let us in. some of us, some of the time.', 'it didn\u2019t delete anything. it just put a rope in front.'], title: 'trust',
-      intro: 'To get to some things you now have to make an account. They are still here, but not for free.',
+      mote: ['now the door wants a name and a password. it\u2019ll still let us in. mostly.', 'nothing got deleted. there\u2019s just a rope in front of it now.'], title: 'trust',
+      intro: 'to get to some things you need an account now. they\u2019re still here, just not free.',
       why: 'Access became conditional on who you are willing to be known as. The thing is not deleted, only gated.',
       fates: ['gated', 'gone'],
       reason: 'it moved behind a sign-in; some were not moved',
     },
     '2006': {
       slug: 'pages',
-      mote: ['everyone gets the same page now. it\u2019s cleaner. it\u2019s also smaller than what you made.', 'it kept your words. it threw away how you said them.'], title: 'pages',
-      intro: 'Personal pages become profiles in a template. What is yours is the part that fits.',
+      mote: ['everyone gets the same page now. it\u2019s tidier. it\u2019s also a lot smaller than what you made.', 'it kept your words, but not the way you said them.'], title: 'pages',
+      intro: 'homemade pages turn into profiles in a template. you keep whatever fits in the boxes.',
       why: 'When a platform replaces a hand-made page with a template, the content survives and the form is flattened.',
       fates: ['degraded', 'gone'],
       reason: 'it did not fit the profile template',
     },
     '2010': {
       slug: 'feeds',
-      mote: ['the forum is moving into the stream. the stream decides what goes on top.', 'your things are still in there somewhere. keep scrolling.'], title: 'forums into feeds',
-      intro: 'The place where regulars gathered becomes a stream. Your things are still there, but they are shown the system’s way.',
+      mote: ['the forum is moving into the feed. the feed decides what goes on top.', 'your stuff is still in there somewhere. keep scrolling.'], title: 'forums into feeds',
+      intro: 'the place where the regulars hung out turns into a feed. your things are still there, just shown the feed\u2019s way.',
       why: 'When conversations are moved into a ranked stream, the content is displaced by whatever the system would rather show.',
       fates: ['displaced', 'degraded'],
       reason: 'its place was taken by the stream',
     },
     '2024': {
       slug: 'writing',
-      mote: ['it offers to write for you now. it is very fast. i\u2019m a little worried about that.', 'i asked it why some of it is missing. it didn\u2019t say.'], title: 'writing',
-      intro: 'The system offers to write for you. What you wrote is kept as the system’s version, or not at all.',
+      mote: ['it wants to write for you now. it\u2019s really fast. i\u2019m a little worried.', 'i asked why some of it\u2019s missing. it didn\u2019t say.'], title: 'writing',
+      intro: 'the computer offers to write for you. what you wrote gets kept as its version, or not at all.',
       why: 'When a system drafts, summarises or rewrites, the original author is displaced. The reason for what is missing is no longer shown.',
       fates: ['displaced', 'gone', 'gated'],
       reason: '',   // from opaqueFrom on, no reason is shown
@@ -279,11 +278,11 @@
   };
 
   const FATES = {
-    here:      { label: 'kept', note: 'you brought this one with you.' },
-    gone:      { label: 'gone', note: 'not kept. what is left is a record that it existed.' },
-    degraded:  { label: 'flattened', note: 'kept, but only the part that fit. the formatting, images and order are gone.' },
-    gated:     { label: 'gated', note: 'still exists, behind something you have to do or pay first.' },
-    displaced: { label: 'displaced', note: 'something else is now shown where your thing was: the system’s version.' },
+    here:      { label: 'kept', note: 'you brought this one with you!' },
+    gone:      { label: 'gone', note: 'it didn\u2019t make it. all that\u2019s left is a note that it was here.' },
+    degraded:  { label: 'flattened', note: 'kept, but only the part that fit. the colours, pictures and order are gone.' },
+    gated:     { label: 'gated', note: 'still there, but you have to sign up or pay to see it.' },
+    displaced: { label: 'displaced', note: 'something else sits where your thing was: the computer\u2019s version.' },
   };
 
   /* ---------------- stand-in interviewee profiles ---------------- */

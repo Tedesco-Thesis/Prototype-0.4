@@ -14,7 +14,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   const settle = () => p.waitForFunction(() => !document.querySelector('[id^=era].show') && !(document.getElementById('ritual') && document.getElementById('ritual').getClientRects().length), null, { timeout: 25000 }).catch(() => {});
   // arrival shows disclosure before any scene
   await p.evaluate(() => setEra('1993')); await p.waitForSelector('#jyModal:not([hidden])');
-  ok(/stays in this browser|in this browser/i.test(await p.textContent('.jy-sheet')) && /Nothing is sent/.test(await p.textContent('.jy-sheet')), 'arrival discloses what it keeps and that it is local');
+  ok(/stays in this browser|in this browser/i.test(await p.textContent('.jy-sheet')) && /nothing sent anywhere/i.test(await p.textContent('.jy-sheet')), 'arrival discloses what it keeps and that it is local');
   await p.click('[data-a=begin]'); await p.waitForSelector('.jy-picks input');
   ok((await p.$$('.jy-picks input')).length === 4, 'scene 1: pool of 4, keep 3');
   const bx = await p.$$('.jy-picks input'); for (const x of bx.slice(0, 3)) await x.check();

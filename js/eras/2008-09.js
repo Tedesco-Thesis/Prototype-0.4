@@ -21,7 +21,7 @@
   const at = ERAS.findIndex((e) => e.key === '2006');
   ERAS.splice(at + 1, 0, {
     key: KEY, label: '2008–09', name: 'foundations of web 3.0',
-    note: 'the page stops waiting to be visited. a news feed ranks what you see, ratings feed a recommender, “follow” turns people into a stream, and browsers compete on speed. the web begins to read you back — you can still choose “most recent”, for now.',
+    note: 'pages stop waiting for you to show up. a news feed picks what you see, your ratings feed the recommendations, and “follow” turns people into a stream. you can still switch it to “most recent”, for now.',
   });
   eraPopupInterval[KEY] = 26000;
 
