@@ -29,6 +29,9 @@
   const isPQ = () => is2030() && document.body.classList.contains('pq');
   const name = () => J().name || 'you';
   const RM = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // a note the previous person left in the human web (read once). read at load, before this visitor can overwrite it.
+  const LEFT = 'thirdspace.left.v1';
+  let prevNote = null; try { prevNote = JSON.parse(localStorage.getItem(LEFT)); } catch (e) { prevNote = null; }
 
   const COPY = {
     aiTitle: 'autopilot', pqTitle: 'the human web',
@@ -164,6 +167,7 @@
     // 4. give
     h += sec('give', 'a note you can only give once', '<p>quantum messages can’t be copied, only handed over. so giving something means something again.</p>' +
       '<div class="fu-q"><b>from mote, for you</b>' + (f.moteRead ? '<p class="fu-gone">read once. it’s gone now, and that’s ok.</p>' : '<button type="button" class="fu-qenv" data-a="read">✉ <span>open it (once)</span></button> <button type="button" class="fu-btn" data-a="copy">copy it first</button>') + '<div id="fuQ"></div></div>' +
+      (prevNote && prevNote.note ? '<div class="fu-q"><b>someone who sat here before you left a note</b>' + (prevNote.read ? '<p class="fu-gone">someone already read it. it\u2019s gone now.</p>' : '<div id="fuPrev"><button type="button" class="fu-qenv" data-a="readprev">\u2709 <span>read it (once)</span></button></div>') + '</div>' : '') +
       '<label class="fu-write">leave one for the next person at this computer<input id="fuNote" maxlength="80" value="' + esc(f.note || '') + '" placeholder="they can read it exactly once"></label><button type="button" class="fu-btn" data-a="leave">give it</button>');
     h += sec('home', 'take it home', '<p>everything that was yours comes back with you, signed and dated.' + (kept ? ' you carried <b>' + esc(kept.title) + '</b> all the way to the end.' : '') + '</p><button type="button" class="fu-btn go" data-a="home">take it home</button>');
     return h;
@@ -193,7 +197,8 @@
     else if (a === 'pq') { stage('pq', true); return; }
     else if (a === 'read') { redraw = false; f.moteRead = true; save(); const kept = Journey.carrying().map((i) => Journey.byId(i)).filter(Boolean)[0]; const q = $('#fuQ'); q.innerHTML = '<p class="fu-qmsg">' + esc(COPY.moteNote(kept && kept.title)) + '</p>'; b.parentNode.querySelectorAll('button').forEach((x) => x.remove()); setTimeout(() => { const g = $('#fuQ'); if (g) g.insertAdjacentHTML('beforeend', '<small>you’ve read it now. nobody else can.</small>'); }, 2400); }
     else if (a === 'copy') { redraw = false; $('#fuQ').innerHTML = '<p class="fu-qmsg scr">y̶o̶u̶ ?¿ c̷a̷r̷ ░▒▓ ¿? a̶l̶l̶</p><small>it can’t be copied. the copy is just noise, and the note is still unread.</small>'; }
-    else if (a === 'leave') { const v = ($('#fuNote').value || '').trim(); if (v) { f.note = v.slice(0, 80); f.noteRead = false; msg = 'given. the next person can read it once.'; } }
+    else if (a === 'leave') { const v = ($('#fuNote').value || '').trim(); if (v) { f.note = v.slice(0, 80); f.noteRead = false; try { localStorage.setItem(LEFT, JSON.stringify({ note: f.note, read: false })); } catch (e2) { /* session only */ } msg = 'given. the next person who sits here can read it once.'; } }
+    else if (a === 'readprev') { redraw = false; const box = $('#fuPrev'); if (box && prevNote) { box.innerHTML = '<p class="fu-qmsg">\u201c' + esc(prevNote.note) + '\u201d</p><small>you\u2019ve read it. nobody else can.</small>'; prevNote.read = true; try { const cur = JSON.parse(localStorage.getItem(LEFT)); if (cur && cur.note === prevNote.note) localStorage.setItem(LEFT, JSON.stringify({ note: cur.note, read: true })); } catch (e2) { /* fine */ } } }
     else if (a === 'home') { Journey.open('yours'); return; }
     save(); if (redraw) { draw(); if (msg) say(msg); }
   }

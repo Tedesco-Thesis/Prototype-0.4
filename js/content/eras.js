@@ -37,7 +37,7 @@
       'the three things you pick each time, and how long you took to pick.',
       'anything you write or make here. it’s yours, so it can get lost too.',
       'your birth year, if you want to share it.',
-      'all of it stays in this browser. no account, nothing sent anywhere. you can erase it whenever.',
+      'all of it stays in this browser, nothing sent anywhere. it\u2019s wiped when you refresh, so the next person starts fresh. only what you choose to leave for them stays.',
       'the people and stories are stand-ins for now.',
     ],
     mote: [

@@ -186,3 +186,12 @@ body.era-2030.pq #desktop .icon .label { color: #3a2440; font-family: var(--ts-r
 
 /* the era bar and note warm up in the human web too */
 html body.era-2030.pq #eraBar, html body.era-2030.pq #eraNote { background: linear-gradient(90deg, rgba(255,211,138,.92), rgba(255,179,200,.92), rgba(201,184,255,.92)) !important; color: #3a2440 !important; }
+
+/* the machine's voice: too polished, set in Bodoni Moda */
+.fu-ai .fu-lead { font: italic 400 19px/1.45 var(--ts-bodoni); color: #f2f0ff; }
+.fu-ai .fu-sec h3 { font: 500 24px/1.15 var(--ts-bodoni); letter-spacing: -.01em; }
+.ap-stat b { font-family: var(--ts-bodoni); font-weight: 600; font-size: 30px; }
+.ap-day b { font-family: var(--ts-bodoni); font-size: 16px; }
+.ap-gen b { font: 600 15px/1.25 var(--ts-bodoni); }
+.ap-twin b { font: 600 18px var(--ts-bodoni); }
+.fu-btn.wheel { font-family: var(--ts-bodoni); font-style: italic; }

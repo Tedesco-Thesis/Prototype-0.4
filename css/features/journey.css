@@ -182,8 +182,8 @@ body.era-2024 .ts-why::before { content: 'why: not shown'; font-size: 11px; colo
 .jy-screen h2 { color: #fff; font-size: 18px; }
 .jy-screen p { font-size: 13px; }
 @keyframes jyBoot { 0% { filter: brightness(3) blur(2px); clip-path: inset(49% 0 49% 0); } 60% { clip-path: inset(0); } }
-.jy-sticky { background: #fff27a; padding: 10px 12px; transform: rotate(2.5deg); box-shadow: 3px 6px 10px rgba(0,0,0,.25); font: 15px/1.2 var(--ts-hand); color: #2a2400; }
-.jy-sticky h3 { margin: 0 0 4px; font-size: 21px; }
+.jy-sticky { background: #fff27a; padding: 12px 14px; transform: rotate(2.5deg); box-shadow: 3px 6px 10px rgba(0,0,0,.25); font: 500 14px/1.3 var(--ts-gummy); color: #2a2400; }
+.jy-sticky h3 { margin: 0 0 6px; font: 700 19px/1.15 var(--ts-gummy); }
 .jy-sticky ul { margin: 0; padding-left: 16px; }
 .jy-sticky li { margin-bottom: 4px; }
 .th-arrival .jy-btns, .th-arrival .jy-help { grid-column: 1 / -1; }
@@ -344,3 +344,6 @@ body.era-1991 #jyBtn, body.era-1991 #jyPocket, body.era-1991 #jyToast { z-index:
 .jy-toy.blank textarea { width: 100%; box-sizing: border-box; font: 15px/1.4 Georgia, serif; padding: 8px; border: 1px solid #ccc; background: #fff; } .jy-toy small { color: #666; font-style: normal; }
 @media (max-width: 700px) { .jy-you, .jy-rooms { grid-template-columns: 1fr; } .jy-room-obj { width: 64px; } }
 @media (prefers-reduced-motion: reduce) { .jy-room-obj { animation: none; } }
+/* the 2024 rewrite suggestion speaks in the machine's polished voice */
+.jy-polish.p2024 { font-family: var(--ts-bodoni); font-size: 14px; }
+.jy-polish.p2024 small, .jy-polish.p2024 a, .jy-polish.p2024 button { font-family: system-ui, sans-serif; }

@@ -62,3 +62,10 @@
 
 /* VT323 (OFL), self-hosted for the boot screen and pixel labels */
 @font-face { font-family: 'VT323'; src: url('../../fonts/VT323-Regular.woff2') format('woff2'); font-display: swap; }
+
+/* Sour Gummy (OFL): the sticky note on the welcome card. Bodoni Moda (OFL): the voice of the machine,
+   used wherever the text is "too polished": the autopilot future and the 2024 rewrite suggestions. */
+@font-face { font-family: 'Sour Gummy'; src: url('../../fonts/SourGummy-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../../fonts/BodoniModa-Variable.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../../fonts/BodoniModa-Variable-Italic.woff2') format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
+:root { --ts-gummy: 'Sour Gummy', 'Nanum Pen Script', 'Comic Sans MS', cursive; --ts-bodoni: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif; }
